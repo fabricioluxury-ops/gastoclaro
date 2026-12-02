@@ -1,0 +1,68 @@
+import { LocationZone } from '../types';
+
+export const PRESET_ZONES: LocationZone[] = [
+  {
+    id: 'madero-centro',
+    name: 'Ciudad Madero (Zona Centro / Tec Madero)',
+    city: 'Ciudad Madero',
+    state: 'Tamaulipas',
+    lat: 22.2756,
+    lon: -97.8325,
+  },
+  {
+    id: 'madero-playa',
+    name: 'Ciudad Madero (Ampliación Unidad Nacional / Miramar)',
+    city: 'Ciudad Madero',
+    state: 'Tamaulipas',
+    lat: 22.2839,
+    lon: -97.8134,
+  },
+  {
+    id: 'tampico-centro',
+    name: 'Tampico (Zona Centro)',
+    city: 'Tampico',
+    state: 'Tamaulipas',
+    lat: 22.216,
+    lon: -97.8576,
+  },
+  {
+    id: 'tampico-norte',
+    name: 'Tampico (Zona Norte / Universidad)',
+    city: 'Tampico',
+    state: 'Tamaulipas',
+    lat: 22.2921,
+    lon: -97.8686,
+  },
+  {
+    id: 'altamira-centro',
+    name: 'Altamira (Zona Centro)',
+    city: 'Altamira',
+    state: 'Tamaulipas',
+    lat: 22.3935,
+    lon: -97.9371,
+  },
+  {
+    id: 'cdmx-centro',
+    name: 'Ciudad de México (Centro)',
+    city: 'Ciudad de México',
+    state: 'CDMX',
+    lat: 19.4326,
+    lon: -99.1332,
+  },
+  {
+    id: 'monterrey-centro',
+    name: 'Monterrey (Zona Centro)',
+    city: 'Monterrey',
+    state: 'Nuevo León',
+    lat: 25.6866,
+    lon: -100.3161,
+  },
+  {
+    id: 'guadalajara-centro',
+    name: 'Guadalajara (Zona Centro)',
+    city: 'Guadalajara',
+    state: 'Jalisco',
+    lat: 20.6597,
+    lon: -103.3496,
+  },
+];
