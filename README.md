@@ -118,6 +118,8 @@ gastoclaro/
 
 ## 9. Instrucciones para ejecutar
 
+- **Inicio rápido en Windows (un clic):** Haz doble clic en [Ejecutar_GastoClaro.bat](Ejecutar_GastoClaro.bat) para iniciar el servidor y abrir la aplicación automáticamente en tu navegador.
+
 - **Modo desarrollo (local):**
   ```bash
   npm run dev
