@@ -6,6 +6,7 @@ import {
   getShortWeekdayLabel,
   getWeekRange,
   isDateInRange,
+  isValidLocalDate,
   WeekRange,
 } from './dateUtils';
 import { roundCurrency } from './formatters';
@@ -74,12 +75,27 @@ export function validateTransactionInput(input: {
   date: string;
 }): TransactionValidationResult {
   const errors: TransactionValidationResult['errors'] = {};
-  const numericAmount = typeof input.amount === 'string' ? Number(input.amount) : input.amount;
 
-  if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
-    errors.amount = 'Ingresa una cantidad mayor a $0.00 MXN.';
-  } else if (numericAmount > 500000) {
-    errors.amount = 'La cantidad parece demasiado alta; verifica el monto.';
+  if (typeof input.amount === 'string') {
+    const trimmed = input.amount.trim();
+    if (!trimmed) {
+      errors.amount = 'Ingresa una cantidad en pesos mexicanos.';
+    } else if (!/^-?\d+(\.\d{1,2})?$/.test(trimmed)) {
+      errors.amount = 'Ingresa solo números válidos (ej. 150 o 45.50), sin letras ni símbolos.';
+    } else {
+      const numericAmount = Number(trimmed);
+      if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
+        errors.amount = 'La cantidad debe ser mayor a $0.00 MXN.';
+      } else if (numericAmount > 500000) {
+        errors.amount = 'La cantidad parece demasiado alta; verifica el monto.';
+      }
+    }
+  } else {
+    if (!Number.isFinite(input.amount) || input.amount <= 0) {
+      errors.amount = 'La cantidad debe ser mayor a $0.00 MXN.';
+    } else if (input.amount > 500000) {
+      errors.amount = 'La cantidad parece demasiado alta; verifica el monto.';
+    }
   }
 
   if (!input.description || input.description.trim().length < 2) {
@@ -92,8 +108,8 @@ export function validateTransactionInput(input: {
     errors.category = 'Selecciona una categoría.';
   }
 
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(input.date)) {
-    errors.date = 'Selecciona una fecha válida.';
+  if (!isValidLocalDate(input.date)) {
+    errors.date = 'Selecciona una fecha calendario válida.';
   }
 
   return {

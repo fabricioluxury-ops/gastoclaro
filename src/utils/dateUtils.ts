@@ -12,6 +12,21 @@ export function toLocalDateString(date: Date = new Date()): string {
 }
 
 /**
+ * Verifica si una cadena YYYY-MM-DD representa una fecha calendario real y válida.
+ */
+export function isValidLocalDate(dateStr: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
+  const [y, m, d] = dateStr.split('-').map(Number);
+  if (y < 2000 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+  const parsed = new Date(y, m - 1, d, 0, 0, 0, 0);
+  return (
+    parsed.getFullYear() === y &&
+    parsed.getMonth() === m - 1 &&
+    parsed.getDate() === d
+  );
+}
+
+/**
  * Parsea YYYY-MM-DD como fecha local a las 00:00:00.
  */
 export function parseLocalDate(dateStr: string): Date {

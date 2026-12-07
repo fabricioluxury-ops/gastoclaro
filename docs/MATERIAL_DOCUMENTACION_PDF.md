@@ -16,19 +16,11 @@ Este documento reúne la información técnica, funcional y de validación verif
 
 ---
 
-## 2. Repositorio de GitHub (preparación local lista para `push`)
+## 2. Repositorio de GitHub y aplicación publicada
 
-El proyecto está estructurado como repositorio Git listo para publicarse bajo el nombre sugerido `gastoclaro`:
-- Incluye código fuente completo (`src/`), `package.json`, `tsconfig.json`, `vite.config.ts`, `tailwind.config.js`, `.gitignore`, `LICENSE` (MIT), `README.md` y flujo `.github/workflows/deploy.yml` para despliegue automático en GitHub Pages.
-- **Para subirlo a tu cuenta de GitHub:**
-  1. Crea un repositorio vacío llamado `gastoclaro` en GitHub.
-  2. Ejecuta:
-     ```bash
-     git remote add origin https://github.com/<tu-usuario>/gastoclaro.git
-     git branch -M main
-     git push -u origin main
-     ```
-  3. El enlace resultante será `https://github.com/<tu-usuario>/gastoclaro` (y al activar GitHub Pages desde Actions: `https://<tu-usuario>.github.io/gastoclaro/`).
+- **Repositorio público en GitHub:** `https://github.com/fabricioluxury-ops/gastoclaro`
+- **Aplicación web publicada (GitHub Pages):** `https://fabricioluxury-ops.github.io/gastoclaro/`
+- Incluye código fuente completo (`src/`), `package.json`, `tsconfig.json`, `vite.config.ts`, `tailwind.config.js`, `.gitignore`, `LICENSE` (MIT), `README.md`, `Ejecutar_GastoClaro.bat` y `docs/EVALUACION_ESTUDIANTES.md`.
 
 ---
 

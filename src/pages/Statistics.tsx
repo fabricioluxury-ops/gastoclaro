@@ -73,6 +73,20 @@ export const Statistics: React.FC = () => {
     };
   }, [state.transactions]);
 
+  const weeklyCategoryBars = useMemo(
+    () =>
+      currentWeek.categoryBreakdown
+        .filter((c) => c.spent > 0)
+        .sort((a, b) => b.spent - a.spent)
+        .map((c) => ({
+          name: c.category,
+          spent: c.spent,
+          limit: c.limit,
+          color: CATEGORY_COLORS[c.category] ?? '#16a34a',
+        })),
+    [currentWeek.categoryBreakdown]
+  );
+
   const handleDownloadCSV = () => {
     const csv = exportTransactionsToCSV(state);
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -188,6 +202,69 @@ export const Statistics: React.FC = () => {
             </BarChart>
           </ResponsiveContainer>
         </div>
+      </div>
+
+      {/* Resumen de gastos por categoría (semana actual) */}
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 className="text-base font-bold text-slate-900">
+              Resumen de gastos por categoría (esta semana)
+            </h2>
+            <p className="text-xs text-slate-500">
+              Identifica rápidamente en qué rubros se concentra tu gasto de la semana actual
+            </p>
+          </div>
+          <span className="text-xs font-bold text-slate-700 bg-slate-100 rounded-full px-3 py-1 self-start sm:self-center">
+            Total semana: {formatMXN(currentWeek.weeklyExpenses)}
+          </span>
+        </div>
+
+        {weeklyCategoryBars.length === 0 ? (
+          <div className="h-44 flex items-center justify-center text-xs text-slate-400">
+            Sin gastos registrados en la semana actual.
+          </div>
+        ) : (
+          <div className="h-60 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={weeklyCategoryBars}
+                layout="vertical"
+                margin={{ top: 4, right: 20, left: 20, bottom: 4 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f1f5f9" />
+                <XAxis
+                  type="number"
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: '#64748b', fontSize: 12 }}
+                  tickFormatter={(v) => `$${v}`}
+                />
+                <YAxis
+                  type="category"
+                  dataKey="name"
+                  width={118}
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: '#334155', fontSize: 12, fontWeight: 600 }}
+                />
+                <Tooltip
+                  formatter={(value: number) => [formatMXN(value), 'Gastado esta semana']}
+                  contentStyle={{
+                    borderRadius: '12px',
+                    border: '1px solid #e2e8f0',
+                    fontSize: '12px',
+                  }}
+                />
+                <Bar dataKey="spent" radius={[0, 8, 8, 0]} maxBarSize={26} animationDuration={350}>
+                  {weeklyCategoryBars.map((entry) => (
+                    <Cell key={entry.name} fill={entry.color} />
+                  ))}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        )}
       </div>
 
       {/* Distribución histórica y evolución de ahorro */}

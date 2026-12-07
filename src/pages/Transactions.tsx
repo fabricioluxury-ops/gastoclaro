@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import {
   ArrowDownLeft,
   ArrowUpRight,
+  Download,
   Edit3,
   Filter,
   Plus,
@@ -18,6 +19,7 @@ import {
 import { ExpenseCategory, Transaction } from '../types';
 import { addDays, getMonthRange, getWeekRange, isDateInRange, formatReadableDate } from '../utils/dateUtils';
 import { formatMXN, roundCurrency } from '../utils/formatters';
+import { exportTransactionsToCSV, exportTransactionsToJSON } from '../utils/storage';
 
 type DatePreset = 'all' | 'this_week' | 'last_week' | 'this_month' | 'custom';
 
@@ -28,6 +30,7 @@ export const Transactions: React.FC = () => {
     openNewTransactionModal,
     openEditTransactionModal,
     deleteTransaction,
+    notify,
   } = useApp();
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -114,6 +117,30 @@ export const Transactions: React.FC = () => {
     setCustomTo('');
   };
 
+  const handleExportCSV = () => {
+    const csv = exportTransactionsToCSV(state);
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `gastoclaro_movimientos_${today}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    notify('Movimientos exportados a CSV.', 'success');
+  };
+
+  const handleExportJSON = () => {
+    const json = exportTransactionsToJSON(state);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `gastoclaro_movimientos_${today}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    notify('Movimientos exportados a JSON.', 'success');
+  };
+
   return (
     <div className="space-y-6">
       {/* Encabezado */}
@@ -124,7 +151,23 @@ export const Transactions: React.FC = () => {
             Registra, edita, elimina y filtra todos tus ingresos y gastos en pesos mexicanos.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleExportCSV}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-card"
+          >
+            <Download className="w-3.5 h-3.5 text-brand-600" />
+            CSV
+          </button>
+          <button
+            type="button"
+            onClick={handleExportJSON}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-card"
+          >
+            <Download className="w-3.5 h-3.5 text-sky-600" />
+            JSON
+          </button>
           <button
             type="button"
             onClick={() => openNewTransactionModal('income')}

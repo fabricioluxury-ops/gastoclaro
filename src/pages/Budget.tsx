@@ -12,7 +12,7 @@ import { useApp } from '../context/AppContext';
 import { EXPENSE_CATEGORIES, WEEKDAY_NAMES } from '../data/categories';
 import { CategoryLimits, ExpenseCategory, WeekStartDay } from '../types';
 import { computeWeeklyBudgetSummary } from '../utils/budgetEngine';
-import { formatShortDate } from '../utils/dateUtils';
+import { formatShortDate, isValidLocalDate } from '../utils/dateUtils';
 import { formatMXN } from '../utils/formatters';
 
 export const Budget: React.FC = () => {
@@ -54,22 +54,29 @@ export const Budget: React.FC = () => {
 
   const handleSaveBudget = (e: React.FormEvent) => {
     e.preventDefault();
-    const incomeNum = Number(weeklyIncome);
-    const limitNum = Number(weeklyLimit);
+    const incomeTrim = weeklyIncome.trim();
+    const limitTrim = weeklyLimit.trim();
 
-    if (!Number.isFinite(incomeNum) || incomeNum < 0) {
-      notify('El ingreso semanal debe ser un número válido igual o mayor a 0.', 'error');
+    if (!incomeTrim || !/^\d+(\.\d{1,2})?$/.test(incomeTrim)) {
+      notify('El ingreso semanal debe ser una cantidad numérica válida (ej. 1500).', 'error');
       return;
     }
-    if (!Number.isFinite(limitNum) || limitNum < 0) {
-      notify('El límite de gasto semanal debe ser válido.', 'error');
+    if (!limitTrim || !/^\d+(\.\d{1,2})?$/.test(limitTrim)) {
+      notify('El límite semanal debe ser una cantidad numérica válida (ej. 1350).', 'error');
       return;
     }
+
+    const incomeNum = Number(incomeTrim);
+    const limitNum = Number(limitTrim);
 
     const sanitizedLimits: CategoryLimits = { ...categoryLimits };
     for (const cat of EXPENSE_CATEGORIES) {
       const val = Number(sanitizedLimits[cat]);
-      sanitizedLimits[cat] = Number.isFinite(val) && val >= 0 ? val : 0;
+      if (!Number.isFinite(val) || val < 0) {
+        notify(`El límite de ${cat} no puede ser negativo ni contener letras.`, 'error');
+        return;
+      }
+      sanitizedLimits[cat] = val;
     }
 
     updateBudget({
@@ -82,20 +89,50 @@ export const Budget: React.FC = () => {
 
   const handleAddCommitment = (e: React.FormEvent) => {
     e.preventDefault();
-    const num = Number(comAmount);
-    if (!comTitle.trim() || !Number.isFinite(num) || num <= 0) {
-      notify('Ingresa un concepto y un monto mayor a $0 para el compromiso.', 'error');
+    const amtTrim = comAmount.trim();
+    if (!comTitle.trim() || comTitle.trim().length < 2) {
+      notify('Escribe un concepto claro (mínimo 2 caracteres) para el compromiso.', 'error');
+      return;
+    }
+    if (!amtTrim || !/^\d+(\.\d{1,2})?$/.test(amtTrim) || Number(amtTrim) <= 0) {
+      notify('Ingresa un monto numérico mayor a $0.00 MXN para el compromiso.', 'error');
+      return;
+    }
+    const targetDate = comDate || summary.weekRange.end;
+    if (!isValidLocalDate(targetDate)) {
+      notify('Selecciona una fecha válida para el compromiso.', 'error');
       return;
     }
     addCommitment({
       title: comTitle.trim(),
-      amount: num,
+      amount: Number(amtTrim),
       category: comCategory,
-      dueDate: comDate || summary.weekRange.end,
+      dueDate: targetDate,
     });
     setComTitle('');
     setComAmount('');
   };
+
+  const budgetStatusLabel =
+    summary.alertLevel === 'danger'
+      ? 'Límite semanal alcanzado o superado'
+      : summary.alertLevel === 'warning'
+        ? 'Cerca del límite semanal'
+        : 'Dentro del presupuesto semanal';
+
+  const budgetStatusClass =
+    summary.alertLevel === 'danger'
+      ? 'border-rose-200 bg-rose-50 text-rose-900'
+      : summary.alertLevel === 'warning'
+        ? 'border-amber-200 bg-amber-50 text-amber-900'
+        : 'border-brand-200 bg-brand-50/70 text-brand-950';
+
+  const progressBarClass =
+    summary.alertLevel === 'danger'
+      ? 'bg-rose-500'
+      : summary.alertLevel === 'warning'
+        ? 'bg-amber-500'
+        : 'bg-brand-600';
 
   return (
     <div className="space-y-6">
@@ -114,6 +151,41 @@ export const Budget: React.FC = () => {
           <Plus className="w-4 h-4" />
           Registrar ingreso extra
         </button>
+      </div>
+
+      {/* Estado global del presupuesto semanal y barra de alerta */}
+      <div className={`rounded-2xl border p-5 shadow-card ${budgetStatusClass}`}>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            {summary.alertLevel === 'ok' ? (
+              <CheckCircle2 className="w-5 h-5 text-brand-700 shrink-0" />
+            ) : (
+              <AlertTriangle
+                className={`w-5 h-5 shrink-0 ${
+                  summary.alertLevel === 'danger' ? 'text-rose-600' : 'text-amber-600'
+                }`}
+              />
+            )}
+            <div>
+              <p className="text-sm font-extrabold">{budgetStatusLabel}</p>
+              <p className="text-xs opacity-85">
+                Inicial {formatMXN(summary.baseWeeklyIncome)} + extras{' '}
+                {formatMXN(summary.additionalWeeklyIncome)} · Gastado{' '}
+                {formatMXN(summary.weeklyExpenses)} de {formatMXN(summary.weeklyExpenseLimit)} (
+                {summary.usagePct}%)
+              </p>
+            </div>
+          </div>
+          <span className="text-xs font-bold px-3 py-1 rounded-full bg-white/80 text-slate-800 self-start sm:self-center">
+            {summary.usagePct}% utilizado
+          </span>
+        </div>
+        <div className="mt-3 h-2.5 w-full rounded-full bg-white/70 overflow-hidden">
+          <div
+            className={`h-full rounded-full transition-all duration-500 ${progressBarClass}`}
+            style={{ width: `${Math.min(100, Math.max(0, summary.usagePct))}%` }}
+          />
+        </div>
       </div>
 
       {/* Resumen claro: Saldo bruto vs Disponible real */}

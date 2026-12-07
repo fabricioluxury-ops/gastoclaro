@@ -1,87 +1,149 @@
 # GastoClaro — Tu dinero, mejor organizado
 
-Aplicación web de finanzas personales, presupuesto semanal, ahorro responsable y alimentación económica diseñada especialmente para **estudiantes universitarios foráneos** que administran una cantidad limitada de dinero cada semana.
+Aplicación web de finanzas personales, presupuesto semanal y alimentación económica diseñada especialmente para **estudiantes universitarios** que administran una cantidad limitada de dinero cada semana.
 
-> Proyecto final de la asignatura **Algoritmos y Programación** (Ingeniería Mecánica — Instituto Tecnológico de Ciudad Madero, Tecnológico Nacional de México), evolucionado a partir del anteproyecto individual original (*Propuesta_GarciaGarciaEricFabricio.pdf*).
+- **Repositorio:** https://github.com/fabricioluxury-ops/gastoclaro
+- **Aplicación publicada (GitHub Pages):** https://fabricioluxury-ops.github.io/gastoclaro/
+
+> Proyecto final individual de la asignatura **Algoritmos y Programación** (Ingeniería Mecánica — Instituto Tecnológico de Ciudad Madero, Tecnológico Nacional de México), actualizado con las observaciones del **D. C. C. Alejandro Estrada Padilla**.
 
 ---
 
-## 1. Descripción
+## 1. Descripción general
 
-**GastoClaro** ayuda al estudiante a comprender su situación económica en segundos: cuánto dinero tiene disponible en la semana, cuánto está comprometido en pagos pendientes, cuánto puede gastar al día sin quedarse sin recursos, qué comidas económicas y nutritivas puede preparar en casa y cómo ahorrar pequeñas cantidades sin descuidar sus necesidades básicas.
+**GastoClaro** permite al estudiante comprender su situación económica semanal en segundos: cuánto dinero tiene disponible, cuánto corresponde a compromisos pendientes, qué porcentaje del límite semanal ha utilizado, en qué categorías gasta más y cómo mantener el control mediante respaldos exportables e importables en JSON o CSV.
 
-Funciona completamente en el navegador sin necesidad de servidores, cuentas de usuario ni contraseñas, conservando todos los registros localmente mediante `localStorage`.
+Funciona completamente en el navegador sin necesidad de servidores, cuentas de usuario ni integraciones bancarias, conservando los datos en `localStorage`.
 
 ---
 
 ## 2. Problema que busca resolver
 
-Muchos estudiantes universitarios —en especial quienes viven fuera de su hogar— reciben un monto fijo semanal para cubrir alimentación, transporte, materiales escolares, servicios y gastos personales. Al llevar el control de memoria, en notas del celular o en una libreta:
-
-- Resulta difícil saber cuánto dinero **realmente libre** queda para los días restantes de la semana.
-- Se confunde el saldo restante con dinero disponible para gastar sin considerar compromisos pendientes (pasajes de fin de semana, renta o cooperación de servicios).
-- No se visualizan qué categorías concentran el gasto ni se planifican compras económicas de despensa.
+Muchos estudiantes universitarios reciben una cantidad limitada de dinero para la semana y llevan el control de memoria, en notas del celular o en una libreta. Esto dificulta saber cuánto dinero real queda disponible para los días restantes, identificar las categorías donde más se gasta, detectar cuando se acercan al límite semanal y mantener sus registros seguros ante un borrado del navegador.
 
 ---
 
-## 3. Objetivo general
+## 3. Objetivo
 
-Desarrollar una aplicación web funcional, intuitiva y responsiva que permita a un estudiante universitario registrar y organizar sus ingresos y gastos semanales, gestionar un presupuesto con compromisos pendientes, consultar recomendaciones de alimentación económica y precios locales de su zona, planificar ahorros seguros y analizar su comportamiento financiero mediante gráficas claras.
-
----
-
-## 4. Funcionalidades principales
-
-- **Panel de inicio (Dashboard):** Saldo disponible real de la semana, porcentaje de presupuesto utilizado, ingresos y gastos semanales, cuota diaria recomendada para los días restantes, meta de ahorro, gráficas semanales, movimientos recientes y consejos personalizados.
-- **Presupuesto semanal inteligente:** Configuración del ingreso semanal base, día de inicio de la semana (lunes, domingo, etc.), ingresos adicionales, límites por categoría con alertas visuales y registro de **compromisos pendientes** para diferenciar el restante bruto del dinero realmente disponible para gastar.
-- **Registro de ingresos y gastos (Movimientos):** Alta, edición y eliminación con confirmación, validaciones estrictas de monto/descripción/fecha, 9 categorías de gasto y 5 de ingreso en pesos mexicanos (MXN), y filtros combinables por búsqueda, tipo, categoría y rango de fechas.
-- **Alimentación económica para estudiantes foráneos:** Catálogo de 12 recetas equilibradas (desayunos, comidas y cenas), costo total y por porción, tiempo de preparación, alternativas de ingredientes, checklist interactivo (*"¿Qué ingredientes ya tengo?"*) que recalcula el costo faltante y **lista de compras semanal** convertible a gasto real.
-- **Precios actuales de la zona:** Preparada por defecto para **Ciudad Madero y Tampico, Tamaulipas**, con selector manual de zonas y búsqueda de ciudades en México (Nominatim), geolocalización opcional bajo consentimiento, consulta en vivo de comercios cercanos reales mediante **OpenStreetMap (Nominatim y Overpass API)**, enlace directo a **PROFECO Quién es Quién en los Precios** y comparador local que diferencia explícitamente entre *Estimado (referencia)*, *Ingresado por ti* y *Verificado manualmente*.
-- **Plan de ahorro inteligente:** Metas semanales y mensuales, historial de aportes/retiros, gráfica de evolución acumulada y cálculo automático de capacidad segura de ahorro (nunca recomienda ahorrar comprometiendo alimentación, transporte, escuela o servicios).
-- **Estadísticas y análisis:** Comparativa de las últimas 4 semanas, categoría con mayor gasto, gráficas de distribución y evolución de ahorro, y exportación a CSV.
-- **Configuración y respaldos:** Perfil del estudiante, exportación/importación completa en JSON, exportación CSV, modo de datos de ejemplo y reinicio limpio a cero.
+Desarrollar una aplicación web funcional, intuitiva y responsiva que permita registrar, editar, eliminar y filtrar ingresos y gastos, administrar un presupuesto semanal con límites y alertas visuales, consultar gráficas claras por categoría, respaldar y restaurar la información en JSON/CSV y servir de base para validación práctica con otros estudiantes.
 
 ---
 
-## 5. Tecnologías utilizadas
+## 4. Beneficiarios
+
+- **Beneficiario inicial:** Estudiante universitario autor del proyecto, probando la herramienta con movimientos semanales reales.
+- **Beneficiarios extendidos:** Otros estudiantes universitarios (2 a 3 compañeros en prueba piloto de una semana — formato listo en [docs/EVALUACION_ESTUDIANTES.md](docs/EVALUACION_ESTUDIANTES.md), actualmente con **validación pendiente**).
+
+---
+
+## 5. Funcionalidades
+
+### Nivel mínimo obligatorio
+1. Registro de ingresos y gastos en pesos mexicanos (MXN).
+2. Listado e historial organizado de movimientos.
+3. Edición y eliminación de movimientos con diálogo de confirmación.
+4. Cálculo automático de saldo bruto, disponible real y totales de ingresos y gastos.
+5. Filtros combinables por categoría, tipo de movimiento (`Ingreso` / `Gasto`), rango de fechas y búsqueda por texto.
+6. Configuración del presupuesto semanal (ingreso base, día de inicio de semana y límite de gasto semanal).
+7. Alertas visuales y barra de progreso cuando el gasto se acerca (≥ 75%) o supera (≥ 100%) el límite semanal o por categoría.
+8. Almacenamiento persistente en el navegador mediante `localStorage`.
+
+### Nivel esperado
+1. Resumen de gastos por categoría (semanal e histórico).
+2. Gráficas claras (barras horizontales semanales por categoría, dona histórica y comparativa entre las últimas 4 semanas).
+3. Resumen semanal de ingresos y gastos.
+4. Exportación de respaldos en **JSON** (completo, solo movimientos o configuración de presupuesto) y **CSV**.
+5. Importación validada desde archivos **JSON o CSV** previamente exportados, con vista previa y confirmación obligatoria antes de reemplazar los datos existentes.
+6. Validación estricta de todos los campos (cantidades vacías, negativas, cero, letras en campos numéricos, fechas calendario inválidas, descripciones vacías, categorías sin seleccionar y archivos de respaldo corruptos).
+7. Presentación visual moderna estilo aplicación comercial de finanzas personales, adaptable a computadora, tablet y celular.
+
+### Visión futura / funciones complementarias conservadas
+- Gestión de compromisos pendientes dentro del presupuesto semanal.
+- Sección **Alimentación** con 12 recetas económicas equilibradas, lista de compras semanal y comparador local de precios (con comercios cercanos vía OpenStreetMap y referencia transparente de PROFECO QQP).
+- **Plan de ahorro inteligente** que protege primero las categorías esenciales.
+- Formato integrado de **Evaluación con otros estudiantes** (cuestionario previo, retroalimentación posterior y bitácora vacía lista para recabar respuestas reales).
+
+---
+
+## 6. Tecnologías utilizadas
 
 | Tecnología | Propósito en el proyecto |
 | --- | --- |
-| **React 18 + TypeScript** | Construcción modular de componentes y tipado estricto en cálculos financieros. |
-| **Vite 6** | Entorno de desarrollo rápido y empaquetado optimizado para producción y GitHub Pages. |
-| **Tailwind CSS 3** | Sistema de diseño limpio, minimalista, adaptable a computadora, tablet y celular. |
-| **Recharts 2** | Gráficas responsivas (barras diarias, comparativa semanal, dona por categoría, área de ahorro). |
+| **React 18 + TypeScript** | Construcción modular de componentes y tipado estricto en cálculos y validaciones. |
+| **Vite 6** | Servidor de desarrollo rápido y empaquetado estático para GitHub Pages. |
+| **Tailwind CSS 3** | Diseño limpio, minimalista, tarjetas redondeadas y diseño responsivo. |
+| **Recharts 2** | Gráficas interactivas de barras, dona y área. |
 | **Lucide React** | Iconografía consistente y ligera. |
-| **localStorage + JSON** | Persistencia local en el navegador sin necesidad de backend ni cuentas. |
-| **OpenStreetMap (Overpass API & Nominatim)** | Consulta opcional sin credenciales de comercios reales cercanos y búsqueda de ciudades en México. |
-| **Vitest + Testing Library** | Pruebas unitarias de lógica financiera y pruebas de integración de interfaz. |
+| **Web Storage API (`localStorage`)** | Persistencia local en formato JSON sin servidor ni cuentas de usuario. |
+| **OpenStreetMap (Nominatim / Overpass)** | Consulta opcional de comercios reales cercanos y búsqueda de ciudades en México. |
+| **Vitest + Testing Library + Edge E2E** | Pruebas unitarias, de integración y verificación en navegador real. |
 
 ---
 
-## 6. Estructura de carpetas
+## 7. Requisitos
+
+- **Node.js** 18 o superior (probado en `v24.19.0`).
+- **npm** 9 o superior (probado en `11.17.0`).
+- Navegador web moderno (Microsoft Edge, Google Chrome, Firefox o Safari).
+
+---
+
+## 8. Instalación
+
+```bash
+git clone https://github.com/fabricioluxury-ops/gastoclaro.git
+cd gastoclaro
+npm install
+```
+
+*(En Windows PowerShell, si la política de ejecución bloquea scripts `.ps1`, utiliza `npm.cmd install`.)*
+
+---
+
+## 9. Instrucciones para ejecutar
+
+- **Inicio rápido en Windows (un clic):** Haz doble clic en [Ejecutar_GastoClaro.bat](Ejecutar_GastoClaro.bat) para iniciar el servidor local y abrir la aplicación automáticamente en tu navegador.
+- **Modo desarrollo desde terminal:**
+  ```bash
+  npm run dev
+  ```
+  *(O `npm.cmd run dev` en PowerShell.)*
+- **Ejecutar pruebas automatizadas:**
+  ```bash
+  npm test
+  ```
+- **Compilar versión de producción:**
+  ```bash
+  npm run build
+  npm run preview
+  ```
+
+---
+
+## 10. Estructura de archivos
 
 ```text
 gastoclaro/
-├── .github/
-│   └── workflows/
-│       └── deploy.yml          # Despliegue automático en GitHub Pages
 ├── docs/
-│   ├── ARQUITECTURA.md         # Documentación técnica y fórmulas de negocio
-│   └── screenshots/            # Capturas de pantalla reales de la aplicación
+│   ├── ARQUITECTURA.md             # Diseño técnico y fórmulas financieras
+│   ├── EVALUACION_ESTUDIANTES.md   # Cuestionarios y bitácora para pruebas con compañeros (pendiente)
+│   ├── MATERIAL_DOCUMENTACION_PDF.md
+│   └── screenshots/                # Capturas reales de la aplicación
 ├── public/
 │   └── favicon.svg
 ├── src/
-│   ├── components/             # Layout responsivo, modal de movimientos, confirmaciones y toasts
-│   ├── context/                # Estado global reactivo sincronizado con localStorage
-│   ├── data/                   # Categorías, ubicaciones MX, recetas, precios de referencia y demo
-│   ├── pages/                  # Inicio, Mi presupuesto, Movimientos, Alimentación, Ahorro, Estadísticas, Configuración
-│   ├── services/               # Clientes HTTP para geolocalización, Nominatim y Overpass API
-│   ├── tests/                  # Pruebas automatizadas con Vitest
-│   ├── types/                  # Definiciones TypeScript
-│   ├── utils/                  # Motores de presupuesto, ahorro, consejos, fechas y almacenamiento
+│   ├── components/                 # Layout, Modal de movimientos, ConfirmDialog, StudentEvaluationModal
+│   ├── context/                    # Estado global reactivo sincronizado con localStorage
+│   ├── data/                       # Categorías, ubicaciones, recetas, precios de referencia, demo
+│   ├── pages/                      # Inicio, Mi presupuesto, Movimientos, Alimentación, Ahorro, Estadísticas, Configuración
+│   ├── services/                   # Integración opcional sin credenciales con OpenStreetMap
+│   ├── tests/                      # 4 suites (16 pruebas automatizadas con Vitest)
+│   ├── types/                      # Contratos TypeScript
+│   ├── utils/                      # Motores de presupuesto, ahorro, consejos, fechas, validaciones y respaldos
 │   ├── App.tsx
 │   ├── index.css
 │   └── main.tsx
+├── Ejecutar_GastoClaro.bat         # Lanzador rápido en Windows
 ├── index.html
 ├── package.json
 ├── tailwind.config.js
@@ -93,113 +155,83 @@ gastoclaro/
 
 ---
 
-## 7. Requisitos
+## 11. Capturas de pantalla
 
-- **Node.js** 18 o superior (probado en Node.js v24.19.0).
-- **npm** 9 o superior (probado en npm 11.17.0).
-- Navegador web moderno (Chrome, Edge, Firefox o Safari).
-
----
-
-## 8. Instalación
-
-1. Clona o descarga el repositorio:
-   ```bash
-   git clone https://github.com/<tu-usuario>/gastoclaro.git
-   cd gastoclaro
-   ```
-2. Instala las dependencias:
-   ```bash
-   npm install
-   ```
-   *(En Windows PowerShell, si la política de ejecución bloquea scripts `.ps1`, utiliza `npm.cmd install`.)*
-
----
-
-## 9. Instrucciones para ejecutar
-
-- **Inicio rápido en Windows (un clic):** Haz doble clic en [Ejecutar_GastoClaro.bat](Ejecutar_GastoClaro.bat) para iniciar el servidor y abrir la aplicación automáticamente en tu navegador.
-
-- **Modo desarrollo (local):**
-  ```bash
-  npm run dev
-  ```
-  Luego abre la URL indicada en la terminal (por ejemplo `http://localhost:5173`).
-
-- **Ejecutar pruebas automatizadas:**
-  ```bash
-  npm test
-  ```
-
-- **Compilar versión de producción:**
-  ```bash
-  npm run build
-  npm run preview
-  ```
-
-- **Publicar en GitHub Pages:**
-  El repositorio incluye el flujo [.github/workflows/deploy.yml](.github/workflows/deploy.yml). Al subir el proyecto a la rama `main` de GitHub y activar **Settings → Pages → Source: GitHub Actions**, se compilará y publicará automáticamente.
-
----
-
-## 10. Capturas de pantalla
-
-| Panel de inicio (Escritorio) | Mi presupuesto |
+| Panel de inicio (Escritorio) | Mi presupuesto y alertas |
 | --- | --- |
 | ![Dashboard](docs/screenshots/01-dashboard.png) | ![Presupuesto](docs/screenshots/02-presupuesto.png) |
 
-| Movimientos y filtros | Alimentación económica |
+| Movimientos y filtros | Estadísticas por categoría |
 | --- | --- |
-| ![Movimientos](docs/screenshots/03-movimientos.png) | ![Alimentación](docs/screenshots/04-alimentacion-recetas.png) |
+| ![Movimientos](docs/screenshots/03-movimientos.png) | ![Estadísticas](docs/screenshots/07-estadisticas.png) |
 
-| Precios de la zona | Plan de ahorro |
+| Configuración, respaldos y evaluación | Alimentación económica |
 | --- | --- |
-| ![Precios de la zona](docs/screenshots/05-precios-zona.png) | ![Plan de ahorro](docs/screenshots/06-ahorro.png) |
+| ![Configuración](docs/screenshots/08-configuracion.png) | ![Alimentación](docs/screenshots/04-alimentacion-recetas.png) |
 
-| Estadísticas | Vista móvil responsiva |
+| Plan de ahorro | Vista móvil responsiva |
 | --- | --- |
-| ![Estadísticas](docs/screenshots/07-estadisticas.png) | ![Vista móvil](docs/screenshots/09-movil-dashboard.png) |
+| ![Ahorro](docs/screenshots/06-ahorro.png) | ![Vista móvil](docs/screenshots/09-movil-dashboard.png) |
 
 ---
 
-## 11. Funcionamiento de las funciones principales
+## 12. Explicación de las funciones principales
 
-1. **Cálculo de disponible real:** Toma los ingresos semanales (base fija + ingresos extras registrados en la semana) menos los gastos reales, y descuenta los **compromisos pendientes** no pagados antes de calcular la cuota diaria sugerida para los días restantes de la semana.
-2. **Motor de consejos propios:** Compara el gasto de la semana actual contra la semana anterior por categoría, vigila el ritmo diario disponible, alerta sobre compromisos pendientes y destaca avances positivos sin usar servicios de IA externos en tiempo de ejecución.
-3. **Plan de ahorro seguro:** Evalúa primero las categorías esenciales (`Alimentación`, `Transporte`, `Escuela`, `Renta`, `Servicios`, `Higiene personal`) y los compromisos pendientes. Solo sugiere ahorrar cuando existe un excedente real libre.
-4. **Ubicación y precios transparentes:** Si el usuario autoriza su ubicación o elige Ciudad Madero / Tampico (u otra ciudad), OpenStreetMap (Nominatim con respaldo Overpass API) consulta establecimientos reales cercanos. Los precios de referencia se muestran como estimaciones orientativas y el usuario puede capturar o verificar precios reales con fecha visible.
-
----
-
-## 12. Limitaciones conocidas
-
-- **Almacenamiento local (`localStorage`):** Los datos viven en el navegador y dispositivo donde se registran. Si el usuario limpia los datos del navegador o cambia de dispositivo sin exportar un respaldo JSON, la información no se sincronizará automáticamente (limitación heredada de la arquitectura sin servidor del anteproyecto).
-- **Precios en tiempo real de supermercados:** El programa *Quién es Quién en los Precios (QQP)* de PROFECO monitorea Tampico y Ciudad Madero vía portal web, pero no dispone de una API REST pública con CORS para consumo directo desde navegador sin backend. Por ello, los precios base precargados son estimaciones de referencia y la actualización real depende del usuario o de consulta manual en `qqp.profeco.gob.mx`.
-- **Cobertura de OpenStreetMap:** La lista de tiendas cercanas depende de los comercios mapeados por la comunidad en OpenStreetMap y requiere conexión a internet en el momento de la consulta (aunque conserva caché local de la última consulta exitosa).
+1. **Cálculo automático del presupuesto y disponible real:** A partir del ingreso semanal base más los ingresos adicionales de la semana menos los gastos registrados, calcula el saldo bruto, el porcentaje usado del límite semanal y descuenta los compromisos pendientes para mostrar el dinero realmente libre por día restante.
+2. **Validación estricta de datos:** `validateTransactionInput` e `isValidLocalDate` rechazan montos vacíos, negativos, iguales a cero, cadenas con letras, fechas calendario inexistentes (ej. 30 de febrero) y descripciones o categorías vacías, mostrando mensajes claros junto al campo correspondiente.
+3. **Respaldos y restauración segura:** Permite exportar el respaldo completo en JSON, solo movimientos (JSON o CSV) o configuración del presupuesto (JSON). Al importar un archivo, `validateAndParseBackup` verifica cada fila y campo antes de pedir confirmación explícita al usuario para reemplazar los datos actuales.
+4. **Gráficas dinámicas por categoría y semana:** Calculadas directamente desde los movimientos reales guardados en `localStorage`.
 
 ---
 
-## 13. Uso de inteligencia artificial
+## 13. Instrucciones para respaldar y restaurar información
 
-Este proyecto documenta de forma transparente el uso de herramientas de IA durante su ciclo de desarrollo:
-
-- **Google Antigravity (modelo Gemini):** Utilizado como asistente principal de programación para el análisis del anteproyecto original, diseño de arquitectura en React + TypeScript, implementación de componentes, lógica de cálculos financieros, corrección de errores, generación de pruebas automatizadas y verificación en navegador.
-- **Claude:** Herramienta destinada por el autor para la redacción y maquetación posterior del documento académico PDF final del proyecto a partir de las evidencias técnicas obtenidas.
-- **Validación humana y mediante pruebas:** Toda la lógica matemática, validaciones de formularios, persistencia en `localStorage`, diseño responsivo y ausencia de errores en consola fueron verificados ejecutando la suite de pruebas (`Vitest`) y pruebas E2E en navegador real (`Microsoft Edge` mediante `playwright-core`).
+1. Ve a **Configuración** → tarjeta **Respaldo y restauración** (o exporta directamente CSV/JSON desde **Movimientos**).
+2. Haz clic en **Respaldo completo (JSON)** para guardar en tu dispositivo tanto tu presupuesto semanal como tus movimientos, compromisos y metas.
+3. Para restaurar en otro navegador o tras limpiar datos locales, presiona **Importar respaldo (JSON o CSV validado)**, selecciona tu archivo y confirma en el cuadro de diálogo tras revisar el resumen validado.
 
 ---
 
-## 14. Autoría
+## 14. Pruebas realizadas
 
-- **Autor:** Eric Fabricio García García
-- **Matrícula:** 26070626
-- **Institución:** Tecnológico Nacional de México — Instituto Tecnológico de Ciudad Madero
+- **Pruebas unitarias y de integración (`npm.cmd test` — Vitest):** **4 archivos, 16/16 pruebas aprobadas**:
+  - `budgetEngine.test.ts` (7 pruebas): cálculo semanal, saldo descontando compromisos, alertas 75%/100%, comparativo de 4 semanas.
+  - `validationAndBackup.test.ts` (5 pruebas): rechazo de montos vacíos/negativos/cero/letras, fechas inválidas, descripciones/categorías vacías, exportación/importación JSON y CSV, y rechazo de respaldos corruptos.
+  - `savingsAndAdvice.test.ts` (3 pruebas): protección de necesidades básicas y consejos basados en datos reales.
+  - `appIntegration.test.tsx` (1 prueba): flujo de UI completo con persistencia en `localStorage`.
+- **Pruebas End-to-End en navegador real (Microsoft Edge headless sobre `dist/`):** **17/17 verificaciones exitosas** en escritorio (`1280×860`) y móvil (`390×844`), incluyendo validación de errores en formulario, alta/edición/eliminación, filtros por tipo y categoría, persistencia al recargar, gráficas, descarga e importación confirmada de respaldos, rechazo de archivo inválido, modal de evaluación estudiantil y **cero errores de consola**.
+- **Validación con otros estudiantes (2 a 3 compañeros durante 1 semana):** **Pendiente de aplicación práctica**; los cuestionarios previos, posteriores y tabla de observaciones reales se encuentran listos en [docs/EVALUACION_ESTUDIANTES.md](docs/EVALUACION_ESTUDIANTES.md) y dentro de **Configuración**.
+
+---
+
+## 15. Limitaciones conocidas
+
+- **Almacenamiento en `localStorage`:** Los datos permanecen únicamente en el navegador local donde se capturan; si se borran los datos del sitio sin haber exportado un respaldo JSON/CSV, la información no se recupera automáticamente.
+- **Sin servidor ni cuentas de usuario:** Por delimitación académica del prototipo, no sincroniza datos en la nube ni conecta con bancos.
+- **Precios locales:** PROFECO QQP no ofrece API REST pública en tiempo real con CORS para navegador sin backend; los precios base son orientativos y el usuario puede registrar precios reales verificados.
+- **Validación con compañeros pendiente:** La evaluación empírica con 2–3 compañeros durante 1 semana está preparada para ejecutarse y registrarse posteriormente sin datos inventados.
+
+---
+
+## 16. Uso de herramientas de inteligencia artificial
+
+- **Google Antigravity (Gemini):** Utilizado como asistente de desarrollo para analizar el proyecto existente y las observaciones del profesor, ampliar validaciones de formularios y archivos de respaldo, agregar la gráfica semanal por categoría, diseñar los formatos de evaluación con estudiantes, ejecutar pruebas unitarias/E2E y preparar la publicación en GitHub.
+- **Claude:** Herramienta que utilizará el autor posteriormente para elaborar el documento académico PDF final del proyecto a partir de las evidencias técnicas y capturas obtenidas.
+- **Supervisión:** Toda la lógica, validaciones, persistencia y funcionamiento visual fueron verificados mediante pruebas automatizadas y ejecución real en navegador.
+
+---
+
+## 17. Autor
+
+- **Nombre:** Eric Fabricio García García
+- **Matrícula:** `26070626`
 - **Carrera:** Ingeniería Mecánica
+- **Institución:** Tecnológico Nacional de México — Instituto Tecnológico de Ciudad Madero
 - **Asignatura:** Algoritmos y Programación
-- **Docente:** Alejandro Estrada Padilla
+- **Docente:** D. C. C. Alejandro Estrada Padilla
 
 ---
 
-## 15. Licencia
+## 18. Licencia
 
-Este proyecto se distribuye bajo la licencia **MIT**. Consulta el archivo [LICENSE](LICENSE) para más información.
+Distribuido bajo la licencia **MIT**. Consulta el archivo [LICENSE](LICENSE).
